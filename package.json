@@ -1,0 +1,36 @@
+{
+  "name": "retrac",
+  "version": "1.0.0",
+  "description": "Re-TRAC plugin for OpenClaw - Cross-trajectory exploration and reflection",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "openclaw": {
+    "extensions": ["./dist/index.js"]
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "test": "npm run build && node --test tests/*.test.js"
+  },
+  "keywords": [
+    "openclaw",
+    "plugin",
+    "retrac",
+    "reflection",
+    "planning"
+  ],
+  "author": "",
+  "license": "MIT",
+  "peerDependencies": {
+    "openclaw": ">=2026.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "^0.32.0"
+  }
+}

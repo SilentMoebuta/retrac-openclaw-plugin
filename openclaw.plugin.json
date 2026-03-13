@@ -1,0 +1,44 @@
+{
+  "id": "retrac",
+  "name": "Re-TRAC",
+  "description": "Round-based cross-trajectory compression runtime for deep research",
+  "version": "1.0.0",
+  "author": "",
+  "license": "MIT",
+  "entry": "./dist/index.js",
+  "skills": [
+    "./skills/retrac"
+  ],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "storagePath": {
+        "type": "string",
+        "description": "Base path for persisted group/round/trajectory/state JSON files",
+        "default": "~/.openclaw/retrac-states"
+      },
+      "enableRedundancyCheck": {
+        "type": "boolean",
+        "description": "Enable redundancy hints against sibling trajectories and previous round state",
+        "default": true
+      },
+      "maxStoredTrajectories": {
+        "type": "number",
+        "description": "Maximum number of stored trajectories to keep per exploration group",
+        "default": 100
+      },
+      "summarizerModelSource": {
+        "type": "string",
+        "description": "How Re-TRAC should resolve the preferred model for future summarization hooks",
+        "default": "openclaw_default",
+        "enum": ["openclaw_default", "disabled"]
+      },
+      "compressionStrategy": {
+        "type": "string",
+        "description": "Compression mode for round state generation",
+        "default": "rules",
+        "enum": ["rules", "hybrid"]
+      }
+    }
+  }
+}

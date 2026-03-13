@@ -1,0 +1,40 @@
+{
+  plugins: {
+    enabled: true,
+
+    // Let OpenClaw discover this local plugin directory.
+    load: {
+      paths: ["/absolute/path/to/retrac-plugin"],
+    },
+
+    // Pin trust explicitly for non-bundled plugins.
+    allow: ["retrac"],
+
+    entries: {
+      retrac: {
+        enabled: true,
+
+        // Re-TRAC relies on before_prompt_build for historical context injection.
+        hooks: {
+          allowPromptInjection: true,
+        },
+
+        config: {
+          storagePath: "~/.openclaw/retrac-states",
+          enableRedundancyCheck: true,
+          maxStoredTrajectories: 100,
+        },
+      },
+    },
+  },
+
+  // If your agents use restrictive tool allowlists, include either the plugin id
+  // or the individual tools below.
+  agents: {
+    defaults: {
+      tools: {
+        allow: ["retrac"],
+      },
+    },
+  },
+}
